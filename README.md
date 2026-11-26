@@ -2,6 +2,8 @@
 
 Development version **0.1.0**: a browser-local React/Three.js workbench for one six-face rectangular carton net. The same typed hinge model drives an articulated maquette, linked SVG selection and endpoint-gap measurements. Portuguese is the default; all controls, examples, help and diagnostics also have English text. [Português](README.pt-BR.md) · [Contract](docs/contract.md) · [Design](docs/design.md) · [Lofrano Tecnologia](https://lofranotecnologia.com.br).
 
+[Explore the folding example on the LOFRANO Tecnologia website](https://lofranotecnologia.com.br/aplicacoes/carton-hinge-studio.html)
+
 This is a zero-thickness conceptual geometry study. It does not model tabs, material thickness, bend allowance, collision-free folding, structural properties, cutter calibration or manufacturing readiness. SVG exports are conceptual net drawings rather than certified cutting patterns. No customers, adoption, certifications or measured GPU performance are asserted.
 
 ## Operate the workbench
