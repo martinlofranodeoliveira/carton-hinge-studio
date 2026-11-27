@@ -22,7 +22,7 @@ export const FaceInspector: React.FC<FaceInspectorProps> = ({
       </div>
 
       {!selectedFace ? (
-        <div style={{ fontSize: '0.875rem', color: '#526273', padding: '8px 0' }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--chs-ink-muted)', padding: '8px 0' }}>
           {t.faceSelectPrompt}
         </div>
       ) : (
@@ -32,15 +32,15 @@ export const FaceInspector: React.FC<FaceInspectorProps> = ({
           return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <strong style={{ fontSize: '0.875rem', color: '#202b36' }} data-testid="inspected-face-name">
+                <strong style={{ fontSize: '0.875rem', color: 'var(--chs-ink)' }} data-testid="inspected-face-name">
                   {FACE_LABELS[face.id][locale]}
                 </strong>
-                <span style={{ fontSize: '0.875rem', color: '#526273', fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: '0.875rem', color: 'var(--chs-ink-muted)', fontVariantNumeric: 'tabular-nums' }}>
                   {face.width} × {face.height} mm
                 </span>
               </div>
 
-              <div style={{ fontSize: '0.875rem', color: '#334155', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: '0.875rem', color: 'var(--chs-ink)', fontVariantNumeric: 'tabular-nums' }}>
                 <div style={{ marginBottom: '6px' }}>
                   <strong>{t.outwardNormal}:</strong> ({normal3D.x.toFixed(3)}, {normal3D.y.toFixed(3)}, {normal3D.z.toFixed(3)})
                 </div>
@@ -49,7 +49,7 @@ export const FaceInspector: React.FC<FaceInspectorProps> = ({
                   <strong>{t.localPolygon}:</strong>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', marginTop: '3px', fontFamily: 'monospace', fontSize: '0.875rem' }}>
                     {localCorners.map((c, i) => (
-                      <div key={i} style={{ padding: '2px 5px', background: '#f8fafb', borderRadius: '3px', border: '1px solid #e2e8f0' }}>
+                      <div key={i} style={{ padding: '2px 5px', background: 'var(--chs-ground)', borderRadius: '3px', border: '1px solid var(--chs-border)' }}>
                         L{i}: ({c.x.toFixed(1)}, {c.y.toFixed(1)})
                       </div>
                     ))}
@@ -60,7 +60,7 @@ export const FaceInspector: React.FC<FaceInspectorProps> = ({
                   <strong>{t.worldCorners}:</strong>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', marginTop: '3px', fontFamily: 'monospace', fontSize: '0.875rem' }}>
                     {corners3D.map((c, i) => (
-                      <div key={i} style={{ padding: '2px 5px', background: '#f8fafb', borderRadius: '3px', border: '1px solid #e2e8f0' }}>
+                      <div key={i} style={{ padding: '2px 5px', background: 'var(--chs-ground)', borderRadius: '3px', border: '1px solid var(--chs-border)' }}>
                         V{i}: ({c.x.toFixed(1)}, {c.y.toFixed(1)}, {c.z.toFixed(1)})
                       </div>
                     ))}
@@ -73,8 +73,8 @@ export const FaceInspector: React.FC<FaceInspectorProps> = ({
       )}
 
       {/* 5 Revolute Hinges Inspector */}
-      <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '8px' }}>
-        <div style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '6px', color: '#202b36' }}>
+      <div style={{ borderTop: '1px solid var(--chs-border)', paddingTop: '8px' }}>
+        <div style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '6px', color: 'var(--chs-ink)' }}>
           {t.hingesSubheading}
         </div>
         <div className="chs-table-scroll"><table className="chs-table" data-testid="hinge-inspector-table">

@@ -315,7 +315,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       </div>
 
       {/* Portable Study Import / Export */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', paddingTop: '8px', borderTop: '1px solid #eef2f5' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', paddingTop: '8px', borderTop: '1px solid var(--chs-border)' }}>
         <button
           type="button"
           onClick={onExportSvg}

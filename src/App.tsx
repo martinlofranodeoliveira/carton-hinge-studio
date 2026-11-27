@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import './styles.css';
-import { X } from 'lucide-react';
+import { Box, Globe2, X } from 'lucide-react';
 import { deriveCartonStudy } from './core/carton';
 import { generateSvgNet } from './core/svg';
 import { parseCartonStudyJson, serializeCartonStudyJson } from './core/studyIo';
@@ -146,49 +146,34 @@ export const App: React.FC = () => {
 
   return (
     <div className="chs-app">
-      {/* Header */}
-      <header className="chs-header">
-        <div className="chs-brand">
-          <h1 className="chs-title">Carton Hinge Studio</h1>
-          <span className="chs-version">v0.1.0</span>
-          <p className="chs-subtitle">{t.subtitle}</p>
-        </div>
-
-        <div className="chs-header-meta">
-          <span>
-            {t.headerDimensions}:{' '}
-            <strong data-testid="header-dimensions-readout">
-              {dimensions.width} × {dimensions.depth} × {dimensions.height} mm
-            </strong>
-          </span>
-          <span>
-            {t.headerFold}:{' '}
-            <strong data-testid="header-fold-readout">
-              {((foldTicks / 1000) * 90).toFixed(1)}°
-            </strong>
-          </span>
-          <span>
-            {t.headerStatus}:{' '}
-            <strong
-              data-testid="header-status-readout"
-              style={{
-                color: study.isFullyClosed ? 'var(--chs-coincident-fg)' : 'var(--chs-open-fg)'
-              }}
-            >
-              {statusLabel}
-            </strong>
-          </span>
-          <button
-            type="button"
-            data-testid="locale-toggle-button"
-            aria-label={t.langSwitchAria}
-            onClick={() => setLocale(prev => (prev === 'pt-BR' ? 'en' : 'pt-BR'))}
-            className="chs-btn"
-          >
-            {t.langSwitchLabel}
-          </button>
+      <header className="chs-topbar">
+        <div className="chs-topbar-inner">
+          <a className="chs-identity" href="https://lofranotecnologia.com.br/projetos/">
+            <Box size={25} strokeWidth={1.5} aria-hidden="true" />
+            Lofrano Tecnologia
+          </a>
+          <nav aria-label={t.studioNav}>
+            <a href="#model">{t.modelNav}</a>
+            <a href="#parameters">{t.parametersNav}</a>
+            <a href="#net">{t.netNav}</a>
+            <button type="button" data-testid="locale-toggle-button" aria-label={t.langSwitchAria}
+              className="chs-language" onClick={() => setLocale(prev => prev === 'pt-BR' ? 'en' : 'pt-BR')}>
+              <Globe2 size={15} aria-hidden="true" />{t.langSwitchLabel}
+            </button>
+          </nav>
         </div>
       </header>
+      <div className="chs-header">
+        <div className="chs-brand">
+          <h1 className="chs-title">Carton Hinge Studio</h1>
+          <p className="chs-subtitle">{t.subtitle}</p>
+        </div>
+        <dl className="chs-header-meta">
+          <div><dt>{t.headerDimensions}</dt><dd data-testid="header-dimensions-readout">{dimensions.width} × {dimensions.depth} × {dimensions.height} mm</dd></div>
+          <div><dt>{t.headerFold}</dt><dd data-testid="header-fold-readout">{((foldTicks / 1000) * 90).toFixed(1)}°</dd></div>
+          <div><dt>{t.headerStatus}</dt><dd data-testid="header-status-readout">{statusLabel}</dd></div>
+        </dl>
+      </div>
 
       {/* Diagnostic Banner */}
       {diagnosticError && (
@@ -206,10 +191,16 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Main Drafting Workspace */}
       <main className="chs-workspace">
-        {/* Left Column: Parameter Toolbar & Linked 2D SVG Net */}
-        <section className="chs-col-left">
+        <section id="model" className="chs-model">
+          <CartonScene
+            locale={locale}
+            study={study}
+            selectedFace={selectedFace}
+            onSelectFace={handleSelectFace}
+          />
+        </section>
+        <section id="parameters" className="chs-parameters">
           <Toolbar
             locale={locale}
             dimensions={dimensions}
@@ -224,6 +215,8 @@ export const App: React.FC = () => {
             onImportJsonFile={handleImportJsonFile}
             onReset={handleReset}
           />
+        </section>
+        <section id="net" className="chs-net">
           <NetViewer
             locale={locale}
             study={study}
@@ -231,24 +224,14 @@ export const App: React.FC = () => {
             onSelectFace={handleSelectFace}
           />
         </section>
-
-        {/* Center Column: 3D Articulated Technical Maquette (or 2D Isometric Fallback) */}
-        <section className="chs-col-center">
-          <CartonScene
-            locale={locale}
-            study={study}
-            selectedFace={selectedFace}
-            onSelectFace={handleSelectFace}
-          />
-        </section>
-
-        {/* Right Column: Face/Hinge Inspector & 12 Paired Physical Edges Table */}
-        <section className="chs-col-right">
+        <section id="face" className="chs-face">
           <FaceInspector
             locale={locale}
             study={study}
             selectedFace={selectedFace}
           />
+        </section>
+        <section id="seams" className="chs-seams">
           <SeamInspector
             locale={locale}
             study={study}
@@ -259,7 +242,7 @@ export const App: React.FC = () => {
       {/* Footer */}
       <footer className="chs-footer">
         <span>{t.conceptualDisclaimer}</span>
-        <span>{t.footerCopyright}</span>
+        <span>{t.footerCopyright} · v0.1.0</span>
       </footer>
     </div>
   );

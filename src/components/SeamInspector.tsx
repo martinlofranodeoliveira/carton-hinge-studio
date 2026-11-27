@@ -78,7 +78,7 @@ export const SeamInspector: React.FC<SeamInspectorProps> = ({ locale, study }) =
         </table>
       </div>
 
-      <div style={{ fontSize: '0.875rem', color: '#526273', marginTop: '8px' }}>
+      <div style={{ fontSize: '0.875rem', color: 'var(--chs-ink-muted)', marginTop: '8px' }}>
         {t.toleranceCaption}: {tolerance.toExponential(2)} mm
       </div>
     </div>

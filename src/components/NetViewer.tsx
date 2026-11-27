@@ -40,7 +40,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
   }
 
   return (
-    <div className="chs-card" data-testid="net-viewer">
+    <div className="chs-card chs-net-card" data-testid="net-viewer">
       <div className="chs-card-header">
         <h3 className="chs-card-title">{t.netTitle}</h3>
       </div>
@@ -107,8 +107,8 @@ export const NetViewer: React.FC<NetViewerProps> = ({
               >
                 <polygon
                   points={pts}
-                  fill={isSelected ? '#235bd4' : FACE_PALETTE[face.id]}
-                  stroke="#202b36"
+                  fill={isSelected ? '#a34529' : FACE_PALETTE[face.id]}
+                  stroke="#362b25"
                   strokeWidth={isSelected ? strokeScale * 1.8 : strokeScale}
                   opacity={isSelected ? 0.92 : 0.8}
                 />
@@ -120,7 +120,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
                   fontWeight="700"
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill={isSelected ? '#ffffff' : '#202b36'}
+                  fill={isSelected ? '#ffffff' : '#362b25'}
                 >
                   {FACE_SHORT_LABELS[face.id][locale]}
                 </text>
@@ -134,7 +134,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
             y1={toSvgY(D / 2)}
             x2={toSvgX(W / 2)}
             y2={toSvgY(D / 2)}
-            stroke="#235bd4"
+            stroke="#a34529"
             strokeWidth={strokeScale * 1.2}
             strokeDasharray={`${strokeScale * 3},${strokeScale * 2}`}
           />
@@ -143,7 +143,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
             y1={toSvgY(-D / 2)}
             x2={toSvgX(W / 2)}
             y2={toSvgY(-D / 2)}
-            stroke="#235bd4"
+            stroke="#a34529"
             strokeWidth={strokeScale * 1.2}
             strokeDasharray={`${strokeScale * 3},${strokeScale * 2}`}
           />
@@ -152,7 +152,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
             y1={toSvgY(D / 2)}
             x2={toSvgX(W / 2)}
             y2={toSvgY(-D / 2)}
-            stroke="#235bd4"
+            stroke="#a34529"
             strokeWidth={strokeScale * 1.2}
             strokeDasharray={`${strokeScale * 3},${strokeScale * 2}`}
           />
@@ -161,7 +161,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
             y1={toSvgY(D / 2)}
             x2={toSvgX(-W / 2)}
             y2={toSvgY(-D / 2)}
-            stroke="#235bd4"
+            stroke="#a34529"
             strokeWidth={strokeScale * 1.2}
             strokeDasharray={`${strokeScale * 3},${strokeScale * 2}`}
           />
@@ -170,7 +170,7 @@ export const NetViewer: React.FC<NetViewerProps> = ({
             y1={toSvgY(D / 2 + H)}
             x2={toSvgX(W / 2)}
             y2={toSvgY(D / 2 + H)}
-            stroke="#235bd4"
+            stroke="#a34529"
             strokeWidth={strokeScale * 1.2}
             strokeDasharray={`${strokeScale * 3},${strokeScale * 2}`}
           />

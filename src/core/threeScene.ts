@@ -6,12 +6,12 @@ export const MAX_BACKING_BUFFER_PIXELS = 4194304; // 2048 x 2048 logical pixel c
 export const SCENE_UNIT_SCALE = 0.01; // 1 mm = 0.01 scene units
 
 export const FACE_PALETTE: Record<FaceId, string> = {
-  base: '#cbd5e1',
-  north: '#93c5fd',
-  south: '#fde047',
-  east: '#86efac',
-  west: '#fca5a5',
-  lid: '#d8b4fe'
+  base: '#ddc290',
+  north: '#caa46d',
+  south: '#d5b487',
+  east: '#cba479',
+  west: '#e2caa0',
+  lid: '#e7cda7'
 };
 
 export interface ClampedViewportPolicy {
@@ -223,10 +223,10 @@ export function buildCartonSceneGraph(
 
     const isSelected = selectedFace === face.id;
     const mat = new THREE.MeshStandardMaterial({
-      color: isSelected ? '#235bd4' : FACE_PALETTE[face.id],
+      color: isSelected ? '#a34529' : FACE_PALETTE[face.id],
       side: THREE.DoubleSide,
-      roughness: 0.45,
-      metalness: 0.08
+      roughness: 0.94,
+      metalness: 0
     });
     materials.push(mat);
 
@@ -237,7 +237,7 @@ export function buildCartonSceneGraph(
     mesh.updateMatrixWorld(true);
 
     const lineMat = new THREE.LineBasicMaterial({
-      color: isSelected ? '#1d4ed8' : '#202b36'
+      color: isSelected ? '#76321f' : '#362b25'
     });
     materials.push(lineMat);
     const edgeLines = new THREE.LineSegments(bundle.edgesGeometry, lineMat);

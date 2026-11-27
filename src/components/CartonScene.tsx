@@ -96,17 +96,17 @@ const FaceMesh: React.FC<{
   const meshMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: isSelected ? '#235bd4' : FACE_PALETTE[face.id],
+        color: isSelected ? '#a34529' : FACE_PALETTE[face.id],
         side: THREE.DoubleSide,
-        roughness: 0.45,
-        metalness: 0.08
+        roughness: 0.94,
+        metalness: 0
       }),
     [face.id, isSelected]
   );
   const lineMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: isSelected ? '#1d4ed8' : '#202b36'
+        color: isSelected ? '#76321f' : '#362b25'
       }),
     [isSelected]
   );
@@ -195,8 +195,7 @@ const IsometricSvgFallback: React.FC<{
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '12px',
-        backgroundColor: '#f8fafb'
+        padding: '12px'
       }}
     >
       {showNotice && (
@@ -206,8 +205,8 @@ const IsometricSvgFallback: React.FC<{
             fontSize: '0.875rem',
             padding: '6px 10px',
             borderRadius: '4px',
-            backgroundColor: '#eef2f6',
-            color: '#334155',
+            backgroundColor: '#ece2d3',
+            color: '#564635',
             marginBottom: '8px'
           }}
         >
@@ -216,7 +215,7 @@ const IsometricSvgFallback: React.FC<{
       )}
       <svg
         viewBox={projectedFaces.viewBox}
-        style={{ width: '100%', flex: 1, minHeight: 0, maxHeight: '380px' }}
+        style={{ width: '100%', flex: 1, minHeight: 0, maxHeight: '100%' }}
         aria-label={t.sceneTitle}
         role="group"
       >
@@ -243,9 +242,9 @@ const IsometricSvgFallback: React.FC<{
             >
               <polygon
                 points={pointsAttr}
-                fill={isSelected ? '#235bd4' : FACE_PALETTE[face.id]}
+                fill={isSelected ? '#a34529' : FACE_PALETTE[face.id]}
                 fillOpacity={isSelected ? 0.9 : 0.82}
-                stroke="#202b36"
+                stroke="#362b25"
                 strokeWidth={projectedFaces.fontSize * 0.12}
               />
               <text
@@ -255,7 +254,7 @@ const IsometricSvgFallback: React.FC<{
                 fontWeight="700"
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fill={isSelected ? '#ffffff' : '#202b36'}
+                fill={isSelected ? '#ffffff' : '#362b25'}
               >
                 {FACE_SHORT_LABELS[face.id][locale]}
               </text>
@@ -344,22 +343,9 @@ export const CartonScene: React.FC<CartonSceneProps> = ({
       data-testid="carton-3d-stage"
       style={{ touchAction: 'pan-y pinch-zoom' }}
     >
-      {/* Stage Control Header */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '8px',
-          padding: '8px 12px',
-          backgroundColor: '#ffffff',
-          borderBottom: '1px solid #d5dfe5',
-          zIndex: 10
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <h2 style={{ margin: 0, fontSize: '0.875rem', fontWeight: 700 }}>{t.sceneTitle}</h2>
+      <div className="chs-scene-heading">
+        <h2 className="chs-card-title">{t.sceneTitle}</h2>
+        <div className="chs-projection-controls">
           <button
             type="button"
             data-testid="toggle-projection-mode"
@@ -374,7 +360,7 @@ export const CartonScene: React.FC<CartonSceneProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+        <div className="chs-camera-controls">
           <button
             type="button"
             data-testid="camera-preset-isometric"
@@ -413,19 +399,6 @@ export const CartonScene: React.FC<CartonSceneProps> = ({
             {cameraEnabled ? t.cameraDisableBtn : t.cameraEnableBtn}
           </button>
         </div>
-      </div>
-
-      {/* Camera / Scroll status bar */}
-      <div
-        style={{
-          padding: '4px 12px',
-          fontSize: '0.875rem',
-          color: '#526273',
-          backgroundColor: '#f3f6f7',
-          borderBottom: '1px solid #e2e8f0'
-        }}
-      >
-        {cameraEnabled ? t.cameraHintActive : t.cameraHintInactive}
       </div>
 
       {/* Stage Viewport */}
@@ -482,13 +455,16 @@ export const CartonScene: React.FC<CartonSceneProps> = ({
             </group>
 
             <gridHelper
-              args={[framing.gridSize, 24, '#94a3b8', '#dbe4ea']}
+              args={[framing.gridSize, 24, '#ac9d8a', '#d4c7b4']}
               rotation={[Math.PI / 2, 0, 0]}
               position={[0, 0, -0.001]}
             />
           </Canvas>
         </div>
       )}
+      <p className="chs-camera-hint" hidden={useFallback}>
+        {cameraEnabled ? t.cameraHintActive : t.cameraHintInactive}
+      </p>
     </div>
   );
 };
